@@ -350,7 +350,7 @@ function setView(key, { selectDefault = true } = {}) {
   const visible = atlas.nodes.filter(isVisible);
   const count = visible.length;
   const form = new Intl.PluralRules("ru").select(count);
-  document.querySelector("#map-stats").textContent = `${count} ${{ one: "узел", few: "узла" }[form] || "узлов"} · AI-Companion 0.0.3`;
+  document.querySelector("#map-stats").textContent = `${count} ${{ one: "узел", few: "узла" }[form] || "узлов"} · Мод AI-Companion ${atlas.modVersion}`;
   document.querySelector("#map-title").textContent = atlas.views[key].label;
   inspector.classList.remove("open");
   if (selectDefault) select({ all: "oleg", flow: "chat", data: "context", world: "world" }[key]);
