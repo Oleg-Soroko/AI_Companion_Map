@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1015">
+  <title>AI_Companion_Map</title>
+  <link rel="icon" href="oleg-face.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="map-data.js" defer></script>
+  <script src="map.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="home" type="button" aria-label="Вернуться ко всей карте">
+      <img src="oleg-face.png" alt="">
+      <span><strong>Олег</strong><small>AI-Companion</small></span>
+    </button>
+    <nav class="views" aria-label="Разделы карты">
+      <button type="button" data-view="all" aria-pressed="true">Вся карта</button>
+      <button type="button" data-view="flow" aria-pressed="false">Путь запроса</button>
+      <button type="button" data-view="data" aria-pressed="false">Контекст</button>
+      <button type="button" data-view="world" aria-pressed="false">Механики</button>
+    </nav>
+    <div class="search">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input id="search" type="search" placeholder="Найти узел или класс" aria-label="Найти узел или класс" autocomplete="off" aria-controls="results">
+      <kbd aria-hidden="true">/</kbd>
+      <div id="results" class="search-results" aria-label="Результаты поиска" hidden></div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="map" aria-labelledby="map-title">
+      <div class="map-heading">
+        <h1 id="map-title">Карта Олега</h1>
+        <p id="map-description">Архитектура ИИ-компаньона для Minecraft</p>
+      </div>
+      <div id="stage" class="stage" tabindex="0" aria-label="Граф. Стрелки перемещают карту, плюс и минус меняют масштаб. Узлы доступны с клавиатуры.">
+        <canvas id="connections" aria-hidden="true"></canvas>
+        <div id="nodes" class="nodes" aria-label="Узлы карты"></div>
+      </div>
+      <div class="routes" id="routes" hidden>
+        <button type="button" data-route="local" aria-pressed="false">Прямая команда</button>
+        <button type="button" data-route="model" aria-pressed="false">Через модель</button>
+      </div>
+      <div class="legend" aria-label="Цвета веток">
+        <span class="input"><i></i>Ввод</span>
+        <span class="context"><i></i>Данные</span>
+        <span class="execution"><i></i>Исполнение</span>
+        <span class="world"><i></i>Мир</span>
+      </div>
+      <div class="map-tools" aria-label="Управление картой">
+        <button id="zoom-out" type="button" title="Уменьшить" aria-label="Уменьшить">−</button>
+        <output id="zoom" aria-label="Масштаб">100%</output>
+        <button id="zoom-in" type="button" title="Увеличить" aria-label="Увеличить">+</button>
+        <button id="fit" class="fit" type="button" title="Вместить граф" aria-label="Вместить граф">⌖</button>
+      </div>
+    </section>
+
+    <aside id="inspector" class="inspector" aria-label="Сведения об узле">
+      <div class="inspector-frame">
+        <div class="inspector-top">УЗЕЛ КАРТЫ<button id="close-inspector" type="button" class="close-inspector" aria-label="Свернуть сведения">×</button></div>
+        <div id="detail" class="detail" aria-live="polite"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <span id="map-stats"></span>
+    <span class="controls-hint">Перетаскивание · масштаб колёсиком · выбор кликом</span>
+    <a href="https://github.com/JeensLab/AI-Companion/blob/234b6755e9f893740874324250c235945d80e31a/README.md" target="_blank" rel="noopener">Код мода<span aria-hidden="true"> ↗</span></a>
+  </footer>
+</body>
+</html>
