@@ -13,7 +13,9 @@
 
 ## Быстрый старт
 
-Откройте `index.html` в браузере. Сборка и установка зависимостей не требуются. [Исходный код мода](https://github.com/JeensLab/AI-Companion/tree/234b6755e9f893740874324250c235945d80e31a).
+Откройте [атлас на GitHub Pages](https://oleg-soroko.github.io/AI_Companion_Map/) или запустите `index.html` локально. Сборка и установка зависимостей не требуются. [Исходный код мода](https://github.com/JeensLab/AI-Companion/tree/234b6755e9f893740874324250c235945d80e31a).
+
+[![Атлас Олега с раскрытой веткой «Навигация» и ссылками на Java-классы](screenshots/navigation.png)](https://oleg-soroko.github.io/AI_Companion_Map/?node=navigation)
 
 ## Управление
 
