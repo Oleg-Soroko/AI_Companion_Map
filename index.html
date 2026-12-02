@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#0a1018">
   <title>AI_Companion_Map</title>
   <link rel="icon" href="oleg-face.png">
-  <link rel="stylesheet" href="style.css?v=atlas-signals-6">
-  <script src="map-data.js?v=atlas-signals-6" defer></script>
-  <script src="scene.js?v=atlas-signals-6" defer></script>
-  <script src="map.js?v=atlas-signals-6" defer></script>
+  <link rel="stylesheet" href="style.css?v=atlas-mechanics-4">
+  <script src="map-data.js?v=atlas-mechanics-4" defer></script>
+  <script src="scene.js?v=atlas-mechanics-4" defer></script>
+  <script src="map.js?v=atlas-mechanics-4" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -22,13 +22,18 @@
       <div id="stage" tabindex="0" aria-label="Схема. Стрелки перемещают карту, Shift со стрелками меняет ракурс. Плюс и минус меняют масштаб.">
         <canvas id="landscape" aria-hidden="true"></canvas><canvas id="signals" aria-hidden="true"></canvas><canvas id="portrait" aria-hidden="true"></canvas><div id="nodes"></div>
       </div>
-      <div class="map-heading"><div class="eyebrow"><i></i><span id="eyebrow">AI-COMPANION / MINECRAFT JAVA</span></div><h1 id="map-title">Архитектура Олега</h1><p id="subtitle"></p></div>
+      <div class="map-heading">
+        <div class="eyebrow"><i></i><span id="eyebrow">AI-COMPANION / MINECRAFT JAVA</span></div>
+        <div id="route-tabs" class="path-tabs" role="group" aria-label="Выбор маршрута" hidden>
+          <button data-route="local">Прямая команда</button><button data-route="model">Через модель</button><button data-route="iron">Где ты видел железо?</button>
+        </div>
+      </div>
       <div class="scene-tools" aria-label="Навигация по графу">
         <button id="turn-left" title="Повернуть влево" aria-label="Повернуть влево">↶</button><button id="turn-right" title="Повернуть вправо" aria-label="Повернуть вправо">↷</button>
         <span class="divider"></span><button id="smaller" aria-label="Уменьшить">−</button><output id="zoom">100%</output><button id="larger" aria-label="Увеличить">+</button><span class="divider"></span><button id="fit" title="Исходный вид" aria-label="Исходный вид">⌖</button>
       </div>
       <div id="path-controls" hidden>
-        <div class="path-tabs" aria-label="Маршрут поручения"><button data-route="local">Прямая команда</button><button data-route="model">Через модель</button></div>
+        <p id="mobile-step"></p>
         <div class="transport"><button id="previous" aria-label="Предыдущий шаг">‹</button><button id="play" aria-label="Запустить маршрут">▶</button><button id="next" aria-label="Следующий шаг">›</button><output id="position" aria-live="polite"></output></div>
       </div>
       <div id="scene-caption" aria-label="Слои связей"><button id="structure" aria-pressed="true" title="Показать или скрыть состав подсистем"><i></i>Состав</button><button id="relations" aria-pressed="true" title="Показать или скрыть связи между модулями"><i></i>Связи в коде</button></div>
